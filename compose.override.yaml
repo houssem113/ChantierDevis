@@ -1,0 +1,26 @@
+# Surcharge de développement, chargée automatiquement par « docker compose up »
+services:
+  php:
+    build:
+      target: frankenphp_dev
+    environment:
+      APP_ENV: dev
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./backend:/app
+      # vendor/ et var/ restent dans des volumes Docker : beaucoup plus rapide
+      # qu'un montage depuis le disque Windows
+      - php_vendor:/app/vendor
+      - php_var:/app/var
+
+  database:
+    ports:
+      - target: 5432
+        published: ${DATABASE_PORT:-5434}
+        protocol: tcp
+
+volumes:
+  php_vendor:
+  php_var:

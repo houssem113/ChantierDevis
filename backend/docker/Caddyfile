@@ -1,0 +1,14 @@
+{
+	# Endpoint d'administration local, utilisé par le HEALTHCHECK du conteneur
+	admin localhost:2019
+	metrics
+
+	frankenphp
+}
+
+# HTTP simple sur le port 80 du conteneur (pas de HTTPS en dev)
+{$SERVER_NAME::80} {
+	root /app/public
+	encode zstd br gzip
+	php_server
+}

@@ -1,0 +1,40 @@
+# Variables locales de Docker Compose (secrets) : uniquement à la racine.
+# backend/.env reste versionné (convention Symfony, sans secret).
+/.env
+/.env.*
+!/.env.example
+
+# Fichiers locaux Symfony, où qu'ils soient
+.env.local
+.env.local.php
+.env.*.local
+
+# Dépendances et fichiers générés
+vendor/
+node_modules/
+/backend/var/
+/backend/public/bundles/
+.phpunit.cache/
+.phpunit.result.cache
+coverage/
+
+# Surcharge Compose personnelle
+/compose.override.local.yaml
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+.fleet/
+
+# Système
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Divers
+*.log
+*.swp
+*~
