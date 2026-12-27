@@ -21,3 +21,6 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+# Déclare l'environnement « dev » : sans cela, les tests réécrivent config/reference.php
+when@dev: ~

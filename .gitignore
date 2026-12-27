@@ -21,6 +21,9 @@ coverage/
 # Surcharge Compose personnelle
 /compose.override.local.yaml
 
+# Réglages personnels de Claude Code (.claude/settings.json reste versionné)
+/.claude/settings.local.json
+
 # IDE
 .idea/
 .vscode/

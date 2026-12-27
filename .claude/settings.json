@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+
+      "Bash(docker compose config *)",
+      "Bash(docker compose -* config *)",
+      "Bash(docker compose -* config)",
+      "Bash(docker-compose config *)",
+      "Bash(docker-compose -* config *)",
+      "Bash(docker-compose -* config)",
+      "PowerShell(docker compose config *)",
+      "PowerShell(docker compose -* config *)",
+      "PowerShell(docker compose -* config)",
+      "PowerShell(docker-compose config *)",
+      "PowerShell(docker-compose -* config *)",
+      "PowerShell(docker-compose -* config)",
+
+      "Bash(docker compose exec php env *)",
+      "Bash(docker compose exec * php env)",
+      "Bash(docker compose exec * php env *)",
+      "Bash(docker compose exec php printenv *)",
+      "Bash(docker compose exec * php printenv)",
+      "Bash(docker compose exec * php printenv *)",
+      "PowerShell(docker compose exec php env *)",
+      "PowerShell(docker compose exec * php env)",
+      "PowerShell(docker compose exec * php env *)",
+      "PowerShell(docker compose exec php printenv *)",
+      "PowerShell(docker compose exec * php printenv)",
+      "PowerShell(docker compose exec * php printenv *)",
+
+      "Bash(docker inspect *)",
+      "Bash(docker container inspect *)",
+      "PowerShell(docker inspect *)",
+      "PowerShell(docker container inspect *)",
+
+      "Bash(git push *)",
+      "Bash(git -* push *)",
+      "Bash(git -* push)",
+      "PowerShell(git push *)",
+      "PowerShell(git -* push *)",
+      "PowerShell(git -* push)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git -* commit *)",
+      "Bash(git -* commit)",
+      "PowerShell(git commit *)",
+      "PowerShell(git -* commit *)",
+      "PowerShell(git -* commit)"
+    ]
+  }
+}
