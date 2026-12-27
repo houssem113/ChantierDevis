@@ -64,12 +64,23 @@ Ne lancez jamais `docker compose down -v` : cette commande supprime la base de d
 - **Montants** : toujours en centimes, dans des entiers (`int` en PHP, `number` entier en
   TypeScript). Jamais de `float`.
 - **Types** : pas de `any` en TypeScript.
-- **Tests** : chaque endpoint a au moins un test. Les tests frontend ne font aucun appel réseau :
-  remplacez `fetch` (exemple dans `frontend/src/App.test.tsx`).
+- **Tests frontend** : aucun appel réseau, remplacez `fetch` (exemple dans
+  `frontend/src/App.test.tsx`).
 - **Contrôles** : corrigez la cause d'une erreur. Ne baissez pas le niveau de PHPStan, n'ajoutez
   pas de baseline, ne désactivez ni règle ni test.
 - **Secrets** : ne lisez jamais le `.env` racine et n'affichez pas les variables d'environnement
   des conteneurs. `.env.example` liste les variables. `backend/.env` ne contient aucun secret.
+
+## Endpoints
+
+Chaque endpoint créé ou modifié doit avoir :
+
+1. **Sa documentation OpenAPI**, visible sur `/api` : description, paramètres, exemple de réponse
+   et codes d'erreur. API Platform documente ses ressources ; pour un contrôleur Symfony,
+   ajoutez-la (exemple dans `backend/src/OpenApi/HealthOpenApiFactory.php`).
+2. **Un test fonctionnel** : cas normal, données invalides, et accès refusé s'il est protégé.
+3. **Un test unitaire** pour chaque calcul ou règle métier, placé dans un service et non dans le
+   contrôleur.
 
 ## Git
 
@@ -79,5 +90,6 @@ Ne lancez jamais `docker compose down -v` : cette commande supprime la base de d
 
 ## Tâche terminée
 
-Une tâche est finie seulement quand la commande de contrôle de la partie modifiée passe.
-Si elle échoue, dites-le et montrez l'erreur.
+Une tâche est finie seulement quand la commande de contrôle de la partie modifiée passe et, pour
+un endpoint, quand aucun des trois éléments ci-dessus ne manque.
+Si le contrôle échoue, dites-le et montrez l'erreur.
