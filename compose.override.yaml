@@ -15,6 +15,24 @@ services:
       - php_vendor:/app/vendor
       - php_var:/app/var
 
+  frontend:
+    build:
+      context: ./frontend
+      target: frontend_dev
+    restart: unless-stopped
+    # Pour que Vite s'arrête proprement avec le conteneur
+    init: true
+    depends_on:
+      - php
+    ports:
+      - target: 5174
+        published: ${FRONTEND_PORT:-5174}
+        protocol: tcp
+    volumes:
+      - ./frontend:/app
+      # Même raison que vendor/ ci-dessus
+      - frontend_node_modules:/app/node_modules
+
   database:
     ports:
       - target: 5432
@@ -24,3 +42,4 @@ services:
 volumes:
   php_vendor:
   php_var:
+  frontend_node_modules:

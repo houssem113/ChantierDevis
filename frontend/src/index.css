@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #1f2937;
+    background: #f9fafb;
+}
+
+main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.status--loading {
+    color: #4b5563;
+}
+
+.status--available {
+    color: #166534;
+}
+
+.status--unavailable {
+    color: #b91c1c;
+}
