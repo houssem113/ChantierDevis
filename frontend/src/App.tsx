@@ -5,7 +5,7 @@ type ApiStatus = 'loading' | 'available' | 'unavailable';
 
 const STATUS_LABELS: Record<ApiStatus, string> = {
     loading: 'Chargement…',
-    available: 'API disponible',
+    available: 'API cassée',
     unavailable: 'API indisponible',
 };
 
