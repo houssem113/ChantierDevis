@@ -66,6 +66,19 @@ Chaque étape se lance aussi séparément :
 | `composer stan`     | PHPStan                    | `npm run test`      | Vitest                      |
 | `composer test`     | PHPUnit                    | `npm run build`     | Build dans `frontend/dist/` |
 
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) lance les mêmes contrôles sur chaque Pull Request vers
+`main` et sur chaque push sur `main` :
+
+| Job        | Commande         |
+|------------|------------------|
+| `backend`  | `composer check` |
+| `frontend` | `npm run check`  |
+
+Les deux jobs tournent toujours, sans Docker ni PostgreSQL. `APP_SECRET` et `DATABASE_URL` y ont de
+fausses valeurs : aucun secret n'est nécessaire.
+
 ## Adresses
 
 | Adresse                              | Service                                   |
